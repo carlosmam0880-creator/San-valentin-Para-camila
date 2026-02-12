@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>¿Quieres ser mi San Valentín?</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  overflow: hidden;
+  font-family: 'Segoe UI', sans-serif;
+  background: url("https://media0.giphy.com/media/v1.Y2lkPTc5MGI3NjExNmcycWo2MjZxbmh2MWtpbnlwYmE2bjMyNmsya2RtZDUyaXluZGUyaCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/vFjAksOeerSdW/giphy.gif") no-repeat center center/cover;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.card {
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(12px);
+  padding: 45px;               /* Por que miras el codigo? no debes ver el codigo >:c */
+  border-radius: 30px;
+  width: 95%;
+  max-width: 420px;          
+  min-height: 420px;        
+  text-align: center;
+  color: white;
+  box-shadow: 0 0 30px rgba(255, 0, 100, 0.6);
+  position: relative;
+  z-index: 2;
+}
+
+
+h1 {
+  color: #ff4d6d;
+}
+
+.buttons {
+  position: relative;
+  height: 80px;        
+  margin-top: 40px;  
+  display: flex;
+  justify-content: center;
+  gap: 60px;          
+}
+
+
+#yes {
+  background: #e90e2c;
+  color: white; 
+}
+button {
+  padding: 12px 26px;
+  border: none;
+  border-radius: 14px;
+  font-size: 17px;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+#no {
+  position: relative;
+  background: #e90e2c;
+  color: white;
+  transform: translateX(60px);
+}
+
+.card p {
+  margin-bottom: 30px;
+}
+
+
+
+
+
+
+.heart, .name {
+  position: absolute;
+  animation: float 6s linear infinite;
+  font-size: 20px;
+  opacity: 0.8;
+}
+
+@keyframes float {
+  from {
+    transform: translateY(100vh);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(-10vh);
+    opacity: 1;
+  }
+}
+
+.imagenes-gatos {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin: 20px 0;
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+.imagenes-gatos img {
+  width: 80px;
+  height: 80px;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+.card p {
+  margin-bottom: 30px;
+}
+#cats img.cat {
+  width: 120px;
+  margin-top: 10px;
+  border-radius: 12px;
+}
+
+
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <h1>¿Quieres ser mi San Valentín? ❤️</h1>
+<p>Prometo cuidarte, hacerte reír y elegirte todos los días 💕</p>
+
+<div id="gatos-container" class="imagenes-gatos"></div>
+
+
+<div class="buttons">
+  <button id="yes">Sí 💘</button>
+  <button id="no">No 🙃</button>
+</div>
+
+
+<script>
+const noBtn = document.getElementById("no");
+const yesBtn = document.getElementById("yes");
+yesBtn.addEventListener("click", accepted);
+
+
+const texts = [
+  "No 😢",
+  "¿Seguraaa?",
+  "Piénsalo bien...",
+  "Te invito helado 🍦",
+  "Prometo no robarte las papitas 🍟",
+  "Podemos ver tu serie favorita 📺",
+  "Te haré reir con mis tonterias 🐈",
+  "Estaré demasiado triste 😭",
+  "¿De verdad quieres romper mi corazón? 💔",
+  "YA DI QUE SÍ 💍"
+];
+
+let index = 0;
+let scale = 1;
+const maxScale = 3;
+
+const gatosContainer = document.getElementById("gatos-container");
+
+const gatosLinks = [
+  "https://cataas.com/cat/cute",
+  "https://cataas.com/cat/heart",
+  "https://cataas.com/cat/love",
+  "https://cataas.com/cat/sleep",
+  "https://cataas.com/cat/kitten",
+  "https://cataas.com/cat/cat",
+  "https://cataas.com/cat/says/Te%20amo%20Camila?size=30&color=red",
+  "https://cataas.com/cat/says/Di%20que%20si?size=28&color=pink"
+];
+ 
+
+let gatoIndex = 0;
+
+noBtn.addEventListener("click", () => {
+
+
+
+  gatosContainer.innerHTML = "";
+
+
+  const img = document.createElement("img");
+  img.src = gatosLinks[gatoIndex % gatosLinks.length];
+  gatosContainer.appendChild(img);
+  gatoIndex++;
+
+ 
+  noBtn.textContent = texts[index];
+
+
+  scale += 0.15;
+  if (scale > maxScale) scale = maxScale;
+  yesBtn.style.transform = `scale(${scale})`;
+
+  
+ if (index === texts.length - 1) {
+  noBtn.style.display = "none";
+}
+
+  
+
+  index++;
+});
+
+
+
+
+
+
+
+function accepted() {
+
+
+  const panel = document.querySelector(".card");
+  panel.innerHTML = `
+    <h1> 💕Sabía que dirías que sí, jejeje 💕</h1>
+    <h2>Para mi San Valentín <3💘</h2>
+    <h6 style="font-size: 1.2rem;">Gracias por darme aliento y esperanza, por compartir tu vida conmigo y por dejarme demostrarte lo mucho que te amo.
+    Prometo no fallarte y estar contigo incluso en tus peores noches <3 </h6>
+    <h3 style="font-size: 1.8rem; color: #d15364;">Te amare hoy y siempre camila </h3>
+  `;
+}
+
+
+function createHeart() {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = "❤️";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = (Math.random() * 50 + 80) + "px";
+  document.body.appendChild(heart);
+
+  setTimeout(() => heart.remove(), 6000);
+}
+
+
+function createName() {
+  const name = document.createElement("div");
+  name.className = "name";
+  name.innerHTML = `<span style="font-family: 'French Script MT', cursive; font-size: 6rem;">Camila</span>`;
+  name.style.left = Math.random() * 100 + "vw";
+  name.style.fontSize = "150px";
+  name.style.color = "#ff9bd2";
+  document.body.appendChild(name);
+
+  setTimeout(() => name.remove(), 6000);
+}
+
+const heartInterval = setInterval(createHeart, 400);
+const nameInterval = setInterval(createName, 2000);
+
+</script>
+
+</body>
+</html>
